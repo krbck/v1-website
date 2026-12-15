@@ -56,7 +56,7 @@ jobs:
 
       - name: Smoke Test
         run: |
-          # static site (nginx-unprivileged, :8080): GET / must be 2xx.
+          # static site (nginx as uid 101, :8080): GET / must be 2xx.
           # Runs the image just built; on failure prints its logs. The container is always removed.
           IMAGE=ghcr.io/${{ github.repository }}:${{ steps.tag.outputs.tag }}
           NAME=smoke-${{ github.run_id }}
